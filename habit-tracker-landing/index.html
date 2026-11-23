@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Трекер привычек: простое веб-приложение, чтобы отмечать привычки за день и смотреть статистику.">
+  <title>Трекер привычек — страница проекта</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__logo" href="#top">Трекер привычек</a>
+      <nav class="nav" aria-label="Разделы страницы">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">О проекте</a></li>
+          <li><a class="nav__link" href="#features">Возможности</a></li>
+          <li><a class="nav__link" href="#stack">Технологии</a></li>
+          <li><a class="nav__link" href="#author">Автор</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <p class="hero__label">Курсовая работа · MVP</p>
+        <h1 class="hero__title" id="hero-title">Трекер привычек</h1>
+        <p class="hero__text">Простое веб-приложение: отметьте привычку за день и посмотрите, сколько дней подряд вы её выполняете.</p>
+        <button class="button hero__button" type="button">Посмотреть возможности</button>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section__inner">
+      <h2 class="section__title" id="about-title">О проекте</h2>
+      <p class="section__text">Многие трекеры привычек перегружены наградами, соцсетями и платными тарифами. Здесь только главное: создать привычку, отметить её выполнение и увидеть свой прогресс.</p>
+      <p class="section__text">Проект рассчитан на студентов, работающих специалистов и всех, кто хочет выработать полезный режим и видеть результат без лишних действий.</p>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="features" tabindex="-1" aria-labelledby="features-title">
+      <div class="section__inner">
+      <h2 class="section__title" id="features-title">Что умеет MVP</h2>
+      <ul class="cards">
+        <li class="card">
+          <h3 class="card__title">Вход в аккаунт</h3>
+          <p class="card__text">Регистрация и вход по логину и паролю. Привычки видны только их владельцу.</p>
+        </li>
+        <li class="card">
+          <h3 class="card__title">Список привычек</h3>
+          <p class="card__text">Создание, изменение, архив и удаление привычек.</p>
+        </li>
+        <li class="card">
+          <h3 class="card__title">Отметка за день</h3>
+          <p class="card__text">Одно нажатие отмечает привычку выполненной. Можно снять отметку или поставить её за прошлые дни.</p>
+        </li>
+        <li class="card">
+          <h3 class="card__title">Статистика</h3>
+          <p class="card__text">Текущая и лучшая серия, процент выполнения за 7 и 30 дней.</p>
+        </li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="section__inner">
+      <h2 class="section__title" id="stack-title">Технологии</h2>
+      <ul class="tags">
+        <li class="tags__item">Python</li>
+        <li class="tags__item">FastAPI</li>
+        <li class="tags__item">SQLite</li>
+        <li class="tags__item">JWT</li>
+        <li class="tags__item">Docker</li>
+        <li class="tags__item">HTML и CSS</li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="author" aria-labelledby="author-title">
+      <div class="section__inner">
+      <h2 class="section__title" id="author-title">Автор</h2>
+      <p class="section__text">Мишакин Глеб, группа ИКБО-63-24, РТУ МИРЭА. Страница сделана в рамках курсовой работы «Разработка MVP ИТ-продукта».</p>
+      <!-- TODO: замените ВАШ_ЛОГИН на свой логин GitHub -->
+      <a class="button button--outline" href="https://github.com/Iwanna/habit-tracker-landing">Код проекта на GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__text">© <span class="footer__year">2026</span> Трекер привычек</p>
+      <p class="footer__text">РТУ МИРЭА</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

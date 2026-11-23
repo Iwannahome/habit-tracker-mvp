@@ -1,0 +1,280 @@
+/* Цвета: все пары «текст — фон» проверены на контраст не ниже 4.5:1 (WCAG 1.4.3) */
+:root {
+  --color-text: #16302a;
+  --color-muted: #46625a;
+  --color-bg: #ffffff;
+  --color-tint: #eef6f1;
+  --color-accent: #1b5e4b;
+  --color-accent-dark: #124538;
+  --color-border: #cfe0d7;
+  --radius: 12px;
+  --gap: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Видимый фокус с клавиатуры (WCAG 2.4.7) */
+:focus-visible {
+  outline: 3px solid var(--color-accent-dark);
+  outline-offset: 3px;
+}
+
+/* Ссылка «Перейти к содержимому» для клавиатуры */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 10;
+  padding: 12px 16px;
+  color: #ffffff;
+  background: var(--color-accent-dark);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+/* ---------- Шапка (Flexbox) ---------- */
+.header {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 16px;
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* удобная зона нажатия на телефоне */
+  padding: 0 12px;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.nav__link:hover {
+  background: var(--color-tint);
+}
+
+/* ---------- Первый экран ---------- */
+.hero {
+  background: var(--color-tint);
+}
+
+.hero__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+
+.hero__label {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.hero__title {
+  margin: 0 0 16px;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  color: var(--color-accent);
+}
+
+.hero__text {
+  max-width: 36em;
+  margin: 0 0 24px;
+  font-size: 1.125rem;
+}
+
+/* ---------- Кнопки ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+}
+
+.button--outline {
+  color: var(--color-accent);
+  background: transparent;
+}
+
+.button--outline:hover {
+  color: #ffffff;
+}
+
+/* ---------- Разделы ---------- */
+.section {
+  padding: 40px 0;
+}
+
+/* общий контейнер: контент не шире 1040px, по центру страницы */
+.section__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section--tinted {
+  background: var(--color-tint);
+}
+
+.section__title {
+  margin: 0 0 16px;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.section__text {
+  max-width: 44em;
+  margin: 0 0 16px;
+}
+
+/* ---------- Карточки (Grid) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 20px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.card__title {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  color: var(--color-accent);
+}
+
+.card__text {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* ---------- Технологии ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags__item {
+  padding: 6px 16px;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+/* ---------- Подвал (Flexbox) ---------- */
+.footer {
+  color: #ffffff;
+  background: var(--color-accent-dark);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.footer__text {
+  margin: 0;
+}
+
+/* ---------- Широкие экраны ---------- */
+@media (min-width: 768px) {
+  .header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero__inner {
+    padding: 80px 16px;
+  }
+
+  .hero__title {
+    font-size: 3.25rem;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+}
