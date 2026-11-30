@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Личный трекер привычек: ежедневные отметки и статистика прогресса.">
+  <meta name="theme-color" content="#176b55">
+  <title>Трекер привычек</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-shell" id="authView">
+    <section class="auth-card" aria-labelledby="authTitle">
+      <div class="brand-mark" aria-hidden="true">✓</div>
+      <p class="eyebrow">ВАШ ПРОГРЕСС — В ВАШИХ РУКАХ</p>
+      <h1 id="authTitle">Трекер привычек</h1>
+      <p class="muted auth-intro">Создавайте полезные привычки и отмечайте каждый маленький шаг.</p>
+      <div class="tabs" role="tablist" aria-label="Авторизация">
+        <button class="tab is-active" id="loginTab" type="button" role="tab" aria-selected="true">Вход</button>
+        <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">Регистрация</button>
+      </div>
+      <form id="authForm">
+        <label for="username">Логин</label>
+        <input id="username" name="username" autocomplete="username" minlength="3" maxlength="32" required placeholder="Ваш логин">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="Не менее 8 символов">
+        <button class="btn btn-primary btn-wide" id="authSubmit" type="submit">Войти</button>
+      </form>
+      <p class="form-message" id="authMessage" role="status" aria-live="polite"></p>
+      <p class="api-hint">API: <span id="apiHint">http://127.0.0.1:8000</span></p>
+      <button class="text-button" id="apiSettings" type="button">Настроить адрес сервера</button>
+    </section>
+  </main>
+
+  <div class="app-shell hidden" id="appView">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Трекер привычек — главная"><span class="brand-icon">✓</span> Трекер привычек</a>
+      <div class="topbar-actions"><span class="user-chip" id="userLabel"></span><button class="btn btn-ghost" id="logoutBtn" type="button">Выйти</button></div>
+    </header>
+    <main class="dashboard" id="home">
+      <section class="welcome-row">
+        <div><p class="eyebrow">ВАШ ЛИЧНЫЙ ПРОГРЕСС</p><h1>Маленькие шаги каждый день</h1><p class="muted" id="todayLabel"></p></div>
+        <button class="btn btn-primary" id="addHabitBtn" type="button"><span aria-hidden="true">＋</span> Новая привычка</button>
+      </section>
+      <section class="summary-grid" aria-label="Сводка за сегодня">
+        <article class="summary-card summary-main"><div class="summary-icon">✦</div><div><p class="summary-caption">Выполнено сегодня</p><p class="summary-value"><span id="doneCount">0</span><span class="summary-total"> / <span id="totalCount">0</span></span></p></div><div class="progress-track"><span id="todayProgress"></span></div></article>
+        <article class="summary-card"><p class="summary-caption">Привычек в списке</p><p class="summary-value" id="habitCount">0</p><p class="summary-note">Ваши активные цели</p></article>
+        <article class="summary-card"><p class="summary-caption">Среднее за 7 дней</p><p class="summary-value"><span id="weeklyRate">0</span><small>%</small></p><p class="summary-note">По всем привычкам</p></article>
+      </section>
+      <section class="content-grid">
+        <section class="panel habits-panel" aria-labelledby="habitsTitle">
+          <div class="panel-heading"><div><p class="eyebrow">ЕЖЕДНЕВНЫЙ РИТМ</p><h2 id="habitsTitle">Мои привычки</h2></div><button class="btn btn-small btn-soft" id="archiveToggle" type="button">Архив</button></div>
+          <div class="loading" id="loadingState"><span class="spinner"></span> Загружаем привычки…</div>
+          <div class="empty-state hidden" id="emptyState"><div class="empty-icon">✧</div><h3>Пока нет привычек</h3><p>Добавьте первую привычку — и начните формировать свой ритм.</p><button class="btn btn-primary" id="emptyAddBtn" type="button">Добавить привычку</button></div>
+          <div class="habit-list" id="habitList"></div>
+        </section>
+        <aside class="panel stats-panel" aria-labelledby="statsTitle"><p class="eyebrow">ПОСЛЕДОВАТЕЛЬНОСТЬ</p><h2 id="statsTitle">Моя статистика</h2><p class="muted stats-intro">Отслеживайте регулярность и замечайте свой прогресс.</p><div id="statsList" class="stats-list"><p class="muted">Статистика появится после добавления привычек.</p></div></aside>
+      </section>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </main>
+  </div>
+
+  <dialog class="habit-dialog" id="habitDialog">
+    <form id="habitForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">ВАША ЦЕЛЬ</p><h2 id="dialogTitle">Новая привычка</h2></div><button class="icon-button" id="closeDialog" type="button" aria-label="Закрыть">×</button></div>
+      <input type="hidden" id="habitId">
+      <label for="habitName">Название привычки</label><input id="habitName" maxlength="100" required placeholder="Например, читать 20 минут">
+      <label for="habitDescription">Описание <span class="optional">(необязательно)</span></label><textarea id="habitDescription" maxlength="500" rows="3" placeholder="Коротко опишите свою цель"></textarea>
+      <p class="form-message" id="habitMessage" role="status"></p>
+      <div class="dialog-actions"><button class="btn btn-ghost" id="cancelDialog" type="button">Отмена</button><button class="btn btn-primary" id="saveHabit" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>

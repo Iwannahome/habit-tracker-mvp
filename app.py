@@ -10,6 +10,8 @@ from typing import Annotated, Optional
 
 import jwt
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -63,6 +65,14 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Habit Tracker MVP", version="0.1.0", lifespan=lifespan)
+# Веб-клиент может быть открыт с локального адреса или GitHub Pages.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
+)
 bearer = HTTPBearer(auto_error=False)
 
 
@@ -331,3 +341,7 @@ def overall_stats(user=Depends(current_user), conn: sqlite3.Connection = Depends
         {"habit_id": r["id"], "name": r["name"], **compute_stats(habit_days(conn, r["id"]), today)} for r in rows
     ]
     return {"date": today.isoformat(), "habits": items}
+
+
+# Полноценный пользовательский интерфейс; docs/ с визиткой остаётся без изменений.
+app.mount("/app-ui", StaticFiles(directory="frontend", html=True), name="app-ui")
