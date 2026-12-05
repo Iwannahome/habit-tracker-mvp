@@ -6,12 +6,16 @@
   <meta name="description" content="Личный трекер привычек: ежедневные отметки и статистика прогресса.">
   <meta name="theme-color" content="#176b55">
   <title>Трекер привычек</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="/app-ui/manifest.webmanifest">
+  <meta name="theme-color" content="#176b55">
 </head>
 <body>
   <main class="auth-shell" id="authView">
     <section class="auth-card" aria-labelledby="authTitle">
-      <div class="brand-mark" aria-hidden="true">✓</div>
+      <img class="brand-mark" src="assets/habit-tracker-logo.png" alt="Логотип трекера привычек">
       <p class="eyebrow">ВАШ ПРОГРЕСС — В ВАШИХ РУКАХ</p>
       <h1 id="authTitle">Трекер привычек</h1>
       <p class="muted auth-intro">Создавайте полезные привычки и отмечайте каждый маленький шаг.</p>
@@ -34,8 +38,8 @@
 
   <div class="app-shell hidden" id="appView">
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="Трекер привычек — главная"><span class="brand-icon">✓</span> Трекер привычек</a>
-      <div class="topbar-actions"><span class="user-chip" id="userLabel"></span><button class="btn btn-ghost" id="logoutBtn" type="button">Выйти</button></div>
+      <a class="brand" href="#home" aria-label="Трекер привычек — главная"><img class="brand-icon" src="assets/favicon.png" alt=""> Трекер привычек</a>
+      <div class="topbar-actions"><span class="user-chip" id="userLabel"></span><button class="btn btn-small btn-soft" id="themeToggle" type="button">Тема: авто</button><button class="btn btn-ghost" id="logoutBtn" type="button">Выйти</button></div>
     </header>
     <main class="dashboard" id="home">
       <section class="welcome-row">
@@ -46,15 +50,49 @@
         <article class="summary-card summary-main"><div class="summary-icon">✦</div><div><p class="summary-caption">Выполнено сегодня</p><p class="summary-value"><span id="doneCount">0</span><span class="summary-total"> / <span id="totalCount">0</span></span></p></div><div class="progress-track"><span id="todayProgress"></span></div></article>
         <article class="summary-card"><p class="summary-caption">Привычек в списке</p><p class="summary-value" id="habitCount">0</p><p class="summary-note">Ваши активные цели</p></article>
         <article class="summary-card"><p class="summary-caption">Среднее за 7 дней</p><p class="summary-value"><span id="weeklyRate">0</span><small>%</small></p><p class="summary-note">По всем привычкам</p></article>
+        <article class="summary-card summary-flame"><p class="summary-caption">Лучший огонёк сейчас</p><p class="summary-value"><span class="flame" id="topFlame" data-level="0" aria-hidden="true">🔥</span> <span id="topStreak">0</span><small> дн.</small></p><p class="summary-note" id="topFlameNote">Начните серию сегодня</p></article>
       </section>
       <section class="content-grid">
         <section class="panel habits-panel" aria-labelledby="habitsTitle">
           <div class="panel-heading"><div><p class="eyebrow">ЕЖЕДНЕВНЫЙ РИТМ</p><h2 id="habitsTitle">Мои привычки</h2></div><button class="btn btn-small btn-soft" id="archiveToggle" type="button">Архив</button></div>
+          <div class="filters" id="filters">
+            <div class="chips" role="group" aria-label="Тип привычек">
+              <button class="chip is-active" type="button" data-kind="all">Все</button>
+              <button class="chip" type="button" data-kind="good">Полезные</button>
+              <button class="chip" type="button" data-kind="bad">Вредные</button>
+            </div>
+            <select id="categoryFilter" aria-label="Категория"><option value="">Все категории</option></select>
+          </div>
           <div class="loading" id="loadingState"><span class="spinner"></span> Загружаем привычки…</div>
           <div class="empty-state hidden" id="emptyState"><div class="empty-icon">✧</div><h3>Пока нет привычек</h3><p>Добавьте первую привычку — и начните формировать свой ритм.</p><button class="btn btn-primary" id="emptyAddBtn" type="button">Добавить привычку</button></div>
           <div class="habit-list" id="habitList"></div>
         </section>
         <aside class="panel stats-panel" aria-labelledby="statsTitle"><p class="eyebrow">ПОСЛЕДОВАТЕЛЬНОСТЬ</p><h2 id="statsTitle">Моя статистика</h2><p class="muted stats-intro">Отслеживайте регулярность и замечайте свой прогресс.</p><div id="statsList" class="stats-list"><p class="muted">Статистика появится после добавления привычек.</p></div></aside>
+      </section>
+      <section class="panel analytics" aria-labelledby="analyticsTitle">
+        <div class="panel-heading"><div><p class="eyebrow">АНАЛИТИКА</p><h2 id="analyticsTitle">Общая картина</h2></div></div>
+        <div class="analytics-tiles" id="analyticsTiles"></div>
+        <div class="analytics-grid">
+          <div class="chart-card"><h3>Динамика по неделям</h3><p class="muted chart-note">Доля выполненного от запланированного, последние 8 недель</p><div class="bars" id="trendBars"></div></div>
+          <div class="chart-card"><h3>Дни недели</h3><p class="muted chart-note" id="weekdayNote">Когда вам проще всего держать ритм</p><div class="bars" id="weekdayBars"></div></div>
+          <div class="chart-card chart-wide"><h3>Тепловая карта</h3><p class="muted chart-note">Каждая клетка — день, чем темнее, тем больше выполнено. Последние 365 дней</p><div class="heatmap-wrap"><div class="heatmap" id="heatmap" role="img" aria-label="Тепловая карта выполнения за 12 недель"></div></div></div>
+          <div class="chart-card chart-wide"><h3>Полезные и вредные</h3><div class="kind-compare" id="kindCompare"></div></div>
+        </div>
+      </section>
+      <section class="feature-grid">
+        <article class="panel feature-panel">
+          <div class="panel-heading"><div><p class="eyebrow">ВАШИ ПОБЕДЫ</p><h2>Достижения</h2></div><span class="feature-count" id="achievementCount">0/8</span></div>
+          <div class="achievement-grid" id="achievementList"></div>
+        </article>
+        <article class="panel feature-panel">
+          <div class="panel-heading"><div><p class="eyebrow">ПОСЛЕДОВАТЕЛЬНОСТИ</p><h2>Мои ритуалы</h2></div><button class="btn btn-small btn-soft" id="addRoutine" type="button">＋ Создать</button></div>
+          <div class="routine-list" id="routineList"><p class="muted">Объедините привычки в утренние и вечерние ритуалы.</p></div>
+        </article>
+        <article class="panel feature-panel backup-panel">
+          <p class="eyebrow">ВАШИ ДАННЫЕ</p><h2>Резервная копия</h2>
+          <p class="muted">Сохраните привычки и историю отметок в JSON-файл или восстановите их позже.</p>
+          <div class="backup-actions"><button class="btn btn-soft" id="exportBackup" type="button">Экспортировать</button><button class="btn btn-ghost" id="importBackup" type="button">Восстановить</button><input id="backupFile" type="file" accept="application/json,.json" hidden></div>
+        </article>
       </section>
       <p class="toast" id="toast" role="status" aria-live="polite"></p>
     </main>
@@ -65,10 +103,41 @@
       <div class="dialog-heading"><div><p class="eyebrow">ВАША ЦЕЛЬ</p><h2 id="dialogTitle">Новая привычка</h2></div><button class="icon-button" id="closeDialog" type="button" aria-label="Закрыть">×</button></div>
       <input type="hidden" id="habitId">
       <label for="habitName">Название привычки</label><input id="habitName" maxlength="100" required placeholder="Например, читать 20 минут">
+      <fieldset class="field-group"><legend>Тип привычки</legend>
+        <div class="segmented" id="kindSwitch">
+          <label class="seg"><input type="radio" name="habitKind" value="good" checked><span>✓ Полезная</span></label>
+          <label class="seg"><input type="radio" name="habitKind" value="bad"><span>✕ Вредная</span></label>
+        </div>
+        <p class="hint" id="kindHint">Отметка — «сделал сегодня».</p>
+      </fieldset>
       <label for="habitDescription">Описание <span class="optional">(необязательно)</span></label><textarea id="habitDescription" maxlength="500" rows="3" placeholder="Коротко опишите свою цель"></textarea>
+      <fieldset class="field-group"><legend>Дни недели</legend>
+        <div class="weekday-picker" id="weekdayPicker"></div>
+        <div class="quick-days"><button class="text-button" type="button" id="daysAll">Каждый день</button><button class="text-button" type="button" id="daysWork">Будни</button><button class="text-button" type="button" id="daysWeekend">Выходные</button></div>
+      </fieldset>
+      <fieldset class="field-group"><legend>Цвет</legend><div class="swatches" id="swatches"></div></fieldset>
+      <label for="habitCategory">Категория <span class="optional">(необязательно)</span></label>
+      <input id="habitCategory" maxlength="30" list="categoryList" placeholder="Например, Здоровье"><datalist id="categoryList"></datalist>
+      <fieldset class="field-group"><legend>Напоминание <span class="optional">(необязательно)</span></legend>
+        <label class="reminder-label" for="habitReminder">Время уведомления</label>
+        <input id="habitReminder" type="time" aria-describedby="reminderHint">
+        <p class="hint" id="reminderHint">Уведомление появится в браузере, пока приложение открыто. Для работы разрешите уведомления.</p>
+        <button class="text-button" id="enableNotifications" type="button">Разрешить уведомления в браузере</button>
+        <p class="hint" id="notificationStatus" role="status"></p>
+      </fieldset>
       <p class="form-message" id="habitMessage" role="status"></p>
       <div class="dialog-actions"><button class="btn btn-ghost" id="cancelDialog" type="button">Отмена</button><button class="btn btn-primary" id="saveHabit" type="submit">Сохранить</button></div>
     </form>
+  </dialog>
+  <dialog class="habit-dialog calendar-dialog" id="calendarDialog">
+    <div class="calendar-box">
+      <div class="dialog-heading"><div><p class="eyebrow" id="calKind">КАЛЕНДАРЬ</p><h2 id="calTitle">Привычка</h2></div><button class="icon-button" id="closeCalendar" type="button" aria-label="Закрыть">×</button></div>
+      <div class="cal-nav"><button class="icon-button" id="calPrev" type="button" aria-label="Предыдущий месяц">‹</button><strong id="calMonth"></strong><button class="icon-button" id="calNext" type="button" aria-label="Следующий месяц">›</button></div>
+      <div class="cal-grid cal-head" aria-hidden="true"></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <p class="muted cal-summary" id="calSummary"></p>
+      <p class="hint">Нажмите на день, чтобы поставить или снять отметку. Править можно сегодня и 7 дней назад.</p>
+    </div>
   </dialog>
   <script src="app.js" defer></script>
 </body>

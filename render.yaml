@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: habit-tracker
+    runtime: docker
+    healthCheckPath: /health
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/habits.db
+    disk:
+      name: habit-tracker-data
+      mountPath: /var/data
+      sizeGB: 1

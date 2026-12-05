@@ -1,4 +1,9 @@
 data/
 .env
+.venv/
 __pycache__/
+.pytest_cache/
 *.pyc
+*.db
+.DS_Store
+__MACOSX/

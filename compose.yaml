@@ -2,7 +2,7 @@ services:
   api:
     build: .
     ports:
-      - "8000:8000"
+      - "${HOST_PORT:-8000}:8000"
     environment:
       SECRET_KEY: ${SECRET_KEY:?задайте SECRET_KEY в файле .env}
       DB_PATH: /data/habits.db
